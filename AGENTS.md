@@ -35,3 +35,5 @@ Run `npm run lint`, `npm run typecheck`, and `npm run build:webpack` to check ch
 ## Code style
 
 Keep new code lines under about 120 characters.
+
+Read "docs/requirements.md", "docs/decisions.md", and "docs/tasks.md" at the start of each chat; tick off completed tasks and update decision records when decisions change.

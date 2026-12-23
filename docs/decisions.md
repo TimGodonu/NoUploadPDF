@@ -1,0 +1,36 @@
+# Decision records
+
+## 1. Where should files be processed?
+
+**Question** — Where does PDF processing run?
+
+**Decision** — Process every file in the visitor's browser.
+
+**Why** — This protects privacy, avoids server processing costs, supports the free plan, and avoids upload
+and download delays.
+
+**Costs** — The visitor's device does the work, and a browser tab has limited memory. Heavy jobs could need
+a server later. That would require a new decision about the privacy promise and product scope.
+
+## 2. How should tools share code?
+
+**Question** — How do we keep tool pages and PDF operations consistent?
+
+**Decision** — Use one tool registry, a shared UI shell, and one PDF engine in a Web Worker. Keep one PDF
+operation per engine file.
+
+**Why** — A single registry keeps navigation consistent. Shared controls reduce duplication, and the worker
+keeps processing off the interface thread.
+
+**Costs** — Changes to shared interfaces affect multiple tools and require coordinated tests.
+
+## 3. How should changes reach production?
+
+**Question** — How should we review and verify changes?
+
+**Decision** — Put every change through a pull request with CI and a Vercel preview.
+
+**Why** — CI catches lint, type, and build failures. Previews allow visual and interaction checks before
+production.
+
+**Costs** — Reviews and checks take time, and preview usage counts toward Vercel plan limits.
