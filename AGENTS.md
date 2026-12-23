@@ -26,7 +26,7 @@ NoUploadPDF is a toolbox of PDF tools that run in the browser. Files are never u
 
 ## Layout
 
-Pages live in `src/app`. The tool registry lives in `src/lib/tool-registry.ts`.
+Pages live in `src/app`. The tool registry lives in `src/lib/tools.ts`.
 
 ## Checks
 

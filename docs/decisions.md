@@ -34,3 +34,14 @@ keeps processing off the interface thread.
 production.
 
 **Costs** — Reviews and checks take time, and preview usage counts toward Vercel plan limits.
+
+## 4. How do tool pages keep stable URLs?
+
+**Question** — Where does a tool page's address come from?
+
+**Decision** — Give each tool a fixed, unique slug in `src/lib/tools.ts`. Build URLs from that slug and
+keep it unchanged when the display name changes.
+
+**Why** — Bookmarks and shared links keep working after a tool is renamed.
+
+**Costs** — Slugs need to be maintained explicitly. Changing a published slug would require a redirect.
