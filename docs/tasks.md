@@ -2,9 +2,9 @@
 
 Complete tasks in order. Tick a task only when its done criteria have been verified.
 
-- [ ] **1. Brand favicon** — Replace any default Next.js favicon with a PDF page and lock in `#0F766E`.
+- [x] **1. Brand favicon** — Replace any default Next.js favicon with a PDF page and lock in `#0F766E`.
   Done when the browser tab shows the branded icon.
-- [ ] **2. Tool pages** — Generate a page for every tool from the registry.
+- [x] **2. Tool pages** — Generate a page for every tool from the registry.
   Done when all 11 links resolve and each page shows Coming soon.
 - [ ] **3. Shared shell** — Add file selection, a file list, thumbnails, and download controls.
   Done when keyboard navigation and narrow-screen layouts work with sample files.
