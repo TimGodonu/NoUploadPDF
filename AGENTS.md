@@ -18,3 +18,20 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 
 Use "npm run build:webpack" when checking the build locally.
+
+
+## Project
+
+NoUploadPDF is a toolbox of PDF tools that run in the browser. Files are never uploaded.
+
+## Layout
+
+Pages live in `src/app`. The tool registry lives in `src/lib/tool-registry.ts`.
+
+## Checks
+
+Run `npm run lint`, `npm run typecheck`, and `npm run build:webpack` to check changes.
+
+## Code style
+
+Keep new code lines under about 120 characters.
