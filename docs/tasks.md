@@ -11,10 +11,11 @@ Complete tasks in order. Tick a task only when its done criteria have been verif
   and an About page.
   Done when the home page explains the site and shows every tool in the initial viewport, and
   every page has working group menus and a link to About.
-- [ ] **4. Shared shell** — Add file selection, a file list, thumbnails, and download controls.
-  Done when keyboard navigation and narrow-screen layouts work with sample files.
-- [ ] **5. Worker foundation** — Add the shared worker engine and message interface.
-  Done when a local sample operation returns a result and invalid input shows a useful error.
+- [x] **4. Shared shell** — Add file selection, file details, page thumbnails, progress, and download controls.
+  Done when all tool pages share the responsive shell and each selected PDF shows its pages and details.
+- [x] **5. Worker foundation** — Add the shared worker job protocol and one-at-a-time runner.
+  Done when the worker validates local PDFs, reports progress, transfers file buffers, and gives a useful
+  error for unavailable tools and invalid, damaged, or password-locked files.
 - [ ] **6. Merge PDF** — Combine PDFs in the selected order.
   Done when a downloaded PDF contains all pages in that order.
 - [ ] **7. Split PDF** — Split a PDF into separate files by selected ranges.

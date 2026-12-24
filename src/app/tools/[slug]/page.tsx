@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PdfToolShell } from "@/components/pdf-tool-shell";
 import { getToolBySlug, pdfTools } from "@/lib/tools";
 
 type ToolPageProps = { params: Promise<{ slug: string }> };
@@ -34,6 +35,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
           <span className="mt-5 inline-block rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-600">
             Coming soon
           </span>
+          <PdfToolShell tool={tool} />
         </section>
       </main>
     </>
