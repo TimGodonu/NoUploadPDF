@@ -57,3 +57,15 @@ shared top navigation with one dropdown per tool group and an About link.
 any page.
 
 **Costs** — The layout and navigation need responsive checks as screen sizes and tool groups change.
+
+## 6. Which libraries should handle PDF editing and page previews?
+
+**Question** — Which libraries should process PDFs and render page thumbnails?
+
+**Decision** — Use `@cantoo/pdf-lib` for PDF inspection and editing in the worker. Use `pdfjs-dist`
+in the page shell to render thumbnails.
+
+**Why** — The original `pdf-lib` has had no release since 2021. The Cantoo fork is the maintained
+choice for PDF changes, while pdf.js is dedicated to page rendering.
+
+**Costs** — The worker and browser must load separate PDF libraries, which adds to download size and memory use.
