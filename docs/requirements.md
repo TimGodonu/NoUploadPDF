@@ -34,6 +34,12 @@ browser, and download the result. Files never leave the browser.
 
 ## Design and architecture
 
+The home page must explain what NoUploadPDF does in the first screen and show all eleven tools without
+scrolling. Keep the introduction compact enough for the tool grid to remain visible.
+
+The top of every page must include a navigation menu with one dropdown per tool group and a link to
+an About page.
+
 Use Next.js App Router with TypeScript on Node.js, deployed as a normal Vercel app. Keep one tool registry,
 a shared UI shell, and one PDF engine in a Web Worker. Use permissively licensed libraries, with
 `@cantoo/pdf-lib` for PDF editing and `pdfjs-dist` for rendering and thumbnails. Do not introduce AGPL dependencies.

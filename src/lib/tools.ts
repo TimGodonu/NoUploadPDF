@@ -1,7 +1,22 @@
-export type PdfTool = { slug: string; name: string; description: string; icon: string; status: "coming-soon" };
+export const toolGroups = [
+  { id: "organize", name: "Organize" },
+  { id: "convert", name: "Convert" },
+  { id: "edit", name: "Edit" },
+] as const;
+
+export type ToolGroupId = (typeof toolGroups)[number]["id"];
+export type PdfTool = {
+  slug: string;
+  name: string;
+  description: string;
+  icon: string;
+  group: ToolGroupId;
+  status: "coming-soon";
+};
 export const pdfTools: PdfTool[] = [
   {
     slug: "merge",
+    group: "organize",
     name: "Merge PDF",
     description: "Combine multiple PDFs into one file.",
     icon: "⊕",
@@ -9,6 +24,7 @@ export const pdfTools: PdfTool[] = [
   },
   {
     slug: "split",
+    group: "organize",
     name: "Split PDF",
     description: "Divide a PDF into separate files.",
     icon: "◫",
@@ -16,6 +32,7 @@ export const pdfTools: PdfTool[] = [
   },
   {
     slug: "extract",
+    group: "organize",
     name: "Extract pages",
     description: "Save selected pages as a new PDF.",
     icon: "↗",
@@ -23,6 +40,7 @@ export const pdfTools: PdfTool[] = [
   },
   {
     slug: "rotate",
+    group: "organize",
     name: "Rotate PDF",
     description: "Turn pages to the right orientation.",
     icon: "↻",
@@ -30,6 +48,7 @@ export const pdfTools: PdfTool[] = [
   },
   {
     slug: "organize",
+    group: "organize",
     name: "Organize pages",
     description: "Reorder or remove pages with ease.",
     icon: "▦",
@@ -37,6 +56,7 @@ export const pdfTools: PdfTool[] = [
   },
   {
     slug: "images",
+    group: "convert",
     name: "Images to PDF",
     description: "Turn your images into a PDF.",
     icon: "▧",
@@ -44,6 +64,7 @@ export const pdfTools: PdfTool[] = [
   },
   {
     slug: "picture",
+    group: "convert",
     name: "PDF to images",
     description: "Export PDF pages as images.",
     icon: "▣",
@@ -51,6 +72,7 @@ export const pdfTools: PdfTool[] = [
   },
   {
     slug: "numbers",
+    group: "edit",
     name: "Page numbers",
     description: "Add page numbers to your PDF.",
     icon: "№",
@@ -58,6 +80,7 @@ export const pdfTools: PdfTool[] = [
   },
   {
     slug: "watermark",
+    group: "edit",
     name: "Watermark",
     description: "Add a text watermark to pages.",
     icon: "♧",
@@ -65,6 +88,7 @@ export const pdfTools: PdfTool[] = [
   },
   {
     slug: "sign",
+    group: "edit",
     name: "Sign PDF",
     description: "Add your signature to a document.",
     icon: "✎",
@@ -72,6 +96,7 @@ export const pdfTools: PdfTool[] = [
   },
   {
     slug: "compress",
+    group: "edit",
     name: "Compress PDF",
     description: "Reduce the size of your PDF file.",
     icon: "⊟",
@@ -80,4 +105,11 @@ export const pdfTools: PdfTool[] = [
 ];
 export function getToolBySlug(slug: string): PdfTool | undefined {
   return pdfTools.find((tool) => tool.slug === slug);
+}
+
+export function getToolGroups() {
+  return toolGroups.map((group) => ({
+    ...group,
+    tools: pdfTools.filter((tool) => tool.group === group.id),
+  })).filter((group) => group.tools.length > 0);
 }
