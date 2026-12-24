@@ -45,3 +45,15 @@ keep it unchanged when the display name changes.
 **Why** — Bookmarks and shared links keep working after a tool is renamed.
 
 **Costs** — Slugs need to be maintained explicitly. Changing a published slug would require a redirect.
+
+## 5. How should visitors discover tools?
+
+**Question** — How do we make the toolbox immediately visible and easy to navigate?
+
+**Decision** — Keep the home-page introduction compact so all tools appear in the first screen. Use a
+shared top navigation with one dropdown per tool group and an About link.
+
+**Why** — Visitors can understand the site and find a tool as soon as they arrive, then navigate from
+any page.
+
+**Costs** — The layout and navigation need responsive checks as screen sizes and tool groups change.

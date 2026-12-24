@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { getToolBySlug, pdfTools } from "@/lib/tools";
 
 type ToolPageProps = { params: Promise<{ slug: string }> };
@@ -25,7 +23,6 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
   return (
     <>
-      <SiteHeader />
       <main className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
         <Link href="/#tools-heading" className="text-sm font-medium text-teal-700 hover:underline">
           All PDF tools
@@ -39,7 +36,6 @@ export default async function ToolPage({ params }: ToolPageProps) {
           </span>
         </section>
       </main>
-      <SiteFooter />
     </>
   );
 }
